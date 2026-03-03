@@ -8,7 +8,7 @@ This project evaluates the performance benefits of **In-Package Optical I/O** (m
 
 ## Implementation
 ### C++ Simulator Modifications
-* Modified `dragonflynew.cpp` to support configurable `global_link_latency` parameters.
+* Modified `dragonfly.cpp` to support configurable `global_link_latency` parameters.
 * Registered new integer fields in `booksim_config.cpp` to allow seamless experimentation via `.cfg` files.
 
 ### Python Automation
