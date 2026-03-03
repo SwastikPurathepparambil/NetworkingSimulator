@@ -2,16 +2,13 @@ import subprocess
 import re
 
 def get_metrics(config_file, injection_rate, latency_val):
-    # Construct the command with overrides
     cmd = f"./src/booksim {config_file} injection_rate={injection_rate} global_link_latency={latency_val}"
     
     process = subprocess.run(cmd.split(), capture_output=True, text=True)
     output = process.stdout
 
-    # Extract metrics using Regex
-    # Looking for: "Packet latency average = 188.22"
+    # Extract metrics
     lat_match = re.search(r"Packet latency average = ([\d\.]+)", output)
-    # Looking for: "Accepted packet rate average = 0.199"
     thr_match = re.search(r"Accepted packet rate average = ([\d\.]+)", output)
     
     avg_latency = float(lat_match.group(1)) if lat_match else None
@@ -21,11 +18,12 @@ def get_metrics(config_file, injection_rate, latency_val):
 
 import numpy as np
 
-# Define injection rates: 0.02, 0.04, ... up to 0.5
+# Define injection rates: 0.05 - 0.55 by 0.1 steps
 loads = np.arange(0.05, 0.6, 0.1)
 
 results = {"optical": [], "copper": []}
 
+# Sweeps
 for load in loads:
     print("Load: ", load)
     # Run Optical test (5 cycle latency)
@@ -33,9 +31,10 @@ for load in loads:
     results["optical"].append((opt_thr, opt_lat))
     
     # Run Copper test (100 cycle latency)
-    cop_lat, cop_thr = get_metrics("./runfiles/dragonflyopticalconfig", load, 100)
+    cop_lat, cop_thr = get_metrics("./runfiles/dragonflyconfig", load, 100)
     results["copper"].append((cop_thr, cop_lat))
 
+# Knee Finding
 def find_saturation(data):
     # data is a list of (throughput, latency)
     max_stable_throughput = 0
@@ -52,6 +51,8 @@ cop_sat = find_saturation(results["copper"])
 print(f"Optical Saturation: {opt_sat}")
 print(f"Copper Saturation: {cop_sat}")
 
+
+# Plotting
 import matplotlib.pyplot as plt
 
 # Plot Optical
