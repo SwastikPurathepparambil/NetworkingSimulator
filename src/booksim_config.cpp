@@ -52,6 +52,8 @@ BookSimConfig::BookSimConfig( )
   _int_map["k"] = 8; //network radix
   _int_map["n"] = 2; //network dimension
   _int_map["c"] = 1; //concentration
+  _int_map["global_link_latency"] = 100; // latency of global links
+  _int_map["local_link_latency"] = 10; // latency of local links
   AddStrField( "routing_function", "none" );
 
   //simulator tries to correclty adjust latency for node/router placement 

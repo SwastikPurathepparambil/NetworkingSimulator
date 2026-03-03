@@ -39,12 +39,12 @@ sim_count          = 1;
 sample_period  = 1000;  
 
 
-routing_function = min;
+routing_function = ugal;
 
 priority = none;
 traffic       = uniform ;
 
-injection_rate =0.2;
+injection_rate =0.1;
 packet_size = 1;
 
 topology = dragonflynew;
@@ -52,3 +52,6 @@ topology = dragonflynew;
 k  = 4;
 n  = 1;
 
+
+// global latency
+global_link_latency = 100;

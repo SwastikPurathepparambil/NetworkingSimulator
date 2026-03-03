@@ -281,8 +281,13 @@ void DragonFlyNew::_BuildNet( const Configuration &config )
 	_routers[node]->AddOutputChannel( _chan[_output], _chan_cred[_output] );
 
 #ifdef DRAGON_LATENCY
-	_chan[_output]->SetLatency(10);
-	_chan_cred[_output]->SetLatency(10);
+  int local_latency = config.GetInt("local_link_latency");
+  if (local_latency <= 0) {
+    local_latency = 100;
+  }
+  
+	_chan[_output]->SetLatency(local_latency);
+	_chan_cred[_output]->SetLatency(local_latency);
 #endif
       }
     }
@@ -295,8 +300,15 @@ void DragonFlyNew::_BuildNet( const Configuration &config )
       //      _chan[_output].global = true;
       _routers[node]->AddOutputChannel( _chan[_output], _chan_cred[_output] );
 #ifdef DRAGON_LATENCY
-      _chan[_output]->SetLatency(100);
-      _chan_cred[_output]->SetLatency(100);
+      
+  // default to 100
+  int global_latency = config.GetInt("global_link_latency");
+  if(global_latency <= 0) {
+    global_latency = 100;
+  }
+
+  _chan[_output]->SetLatency(global_latency);
+  _chan_cred[_output]->SetLatency(global_latency);
 #endif
     }
 
