@@ -19,3 +19,5 @@ This project evaluates the performance benefits of **In-Package Optical I/O** (m
 | :--- | :--- | :--- |
 | **Standard Copper** | 100 Cycles | 0.391 |
 | **Ayar Optical** | **5 Cycles** | **0.436** |
+
+<img width="640" height="480" alt="interconnect_comparison" src="https://github.com/user-attachments/assets/65543637-eda3-45ad-b0c6-cef6697a58e5" />
