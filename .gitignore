@@ -3,3 +3,9 @@
 ._*
 .Apple*
 .DS_Store
+
+booksim
+*.o
+*.d
+__pycache__/
+*.png
